@@ -897,8 +897,7 @@ where
 	fn proposing_remaining_duration(&self, slot_info: &SlotInfo<B>) -> Duration {
 		let parent_slot = find_pre_digest::<B>(&slot_info.chain_head)
 			.ok()
-			.map(|d| d.map(|d| d.slot()))
-			.flatten();
+			.and_then(|d| d.map(|d| d.slot()));
 
 		sc_consensus_slots::proposing_remaining_duration(
 			parent_slot,
@@ -1514,9 +1513,7 @@ where
 
 		let pre_digest = find_pre_digest::<Block>(&block.header)
 			.map_err(|e| ConsensusError::Other(Box::new(e)))?
-			.expect(
-			"valid babe leaders must contain a predigest; header has been already verified; qed"
-		);
+			.ok_or_else(|| ConsensusError::Other(Box::new(Error::<Block>::NoPreRuntimeDigest)))?;
 		let slot = pre_digest.slot();
 
 		let parent_hash = *block.header.parent_hash();
