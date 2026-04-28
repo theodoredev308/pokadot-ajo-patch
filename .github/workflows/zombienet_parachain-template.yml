@@ -45,7 +45,7 @@ jobs:
       FF_DISABLE_UMASK_FOR_DOCKER_EXECUTOR: 1
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v6
 
       - name: zombienet_test
         uses: ./.github/actions/zombienet-sdk
