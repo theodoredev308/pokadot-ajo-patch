@@ -24,7 +24,7 @@ jobs:
         AUDITED: audited
     steps:
     - name: Checkout
-      uses: actions/checkout@6d193bf28034eafb982f37bd894289fe649468fc # v4.1.7
+      uses: actions/checkout@c915c33a16f01166c17c4e35fe1d4085a2d71adb # v4.1.7
     
     - name: Prechecks
       run: |
